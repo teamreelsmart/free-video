@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Stream Extractor</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero">
+      <span class="badge">HLS Stream Extractor</span>
+      <h1>Extract Video Streams</h1>
+      <p class="subtitle">
+        Paste a video page URL to fetch HLS quality playlists, metadata, thumbnail, and player preview.
+      </p>
+    </header>
+
+    <section class="card search-card">
+      <form id="extract-form" class="extract-form" novalidate>
+        <label for="video-url" class="sr-only">Video Page URL</label>
+        <div class="input-wrap">
+          <input
+            id="video-url"
+            name="url"
+            type="url"
+            placeholder="https://example.com/videos/video-slug-id"
+            autocomplete="off"
+            required
+          />
+          <button type="button" id="clear-btn" class="icon-btn" title="Clear input" hidden>
+            &times;
+          </button>
+        </div>
+        <button type="submit" id="submit-btn" class="primary-btn">
+          <span class="btn-text">Extract</span>
+          <span class="spinner" hidden></span>
+        </button>
+      </form>
+      <p class="hint">
+        Note: Extracted stream links are signed and expire after a while. Re-extract if a link stops playing.
+      </p>
+    </section>
+
+    <section id="error-box" class="card error-box" hidden role="alert">
+      <div class="error-title">Extraction Failed</div>
+      <p id="error-message" class="error-message"></p>
+    </section>
+
+    <section id="result-section" class="results" hidden>
+      <article class="card meta-card">
+        <div class="thumb-wrap">
+          <img id="video-thumb" alt="Video thumbnail" />
+          <span id="video-duration" class="duration-pill" hidden></span>
+        </div>
+        <div class="meta-info">
+          <h2 id="video-title"></h2>
+          <div class="meta-tags">
+            <span id="quality-count-tag" class="tag" hidden></span>
+            <span id="vtt-tag" class="tag" hidden>VTT Thumbnails Available</span>
+          </div>
+          <div class="master-actions">
+            <button type="button" id="play-master-btn" class="secondary-btn">
+              Play Master HLS
+            </button>
+            <button type="button" id="copy-master-btn" class="secondary-btn">
+              Copy Master URL
+            </button>
+            <button type="button" id="copy-vtt-btn" class="secondary-btn" hidden>
+              Copy VTT URL
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article id="player-card" class="card player-card" hidden>
+        <div class="player-header">
+          <span id="now-playing-label">Playing Stream</span>
+          <button type="button" id="close-player-btn" class="text-btn">Close Player</button>
+        </div>
+        <video id="hls-player" controls playsinline></video>
+      </article>
+
+      <article class="card streams-card">
+        <div class="section-header">
+          <h3>Available Qualities</h3>
+          <span id="streams-count" class="muted"></span>
+        </div>
+        <div id="streams-list" class="streams-list"></div>
+      </article>
+
+      <article class="card json-card">
+        <details>
+          <summary>Raw API Response (JSON)</summary>
+          <pre id="raw-json"></pre>
+        </details>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
